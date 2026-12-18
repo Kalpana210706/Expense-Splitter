@@ -1,24 +1,50 @@
-# Expense Splitter – Proposed Approach
+# Expense Splitter
 
-## Overview
-I plan to build a full-stack expense-sharing application designed to simplify expense management among hostel roommates, friends, and groups.
+A full-stack expense-sharing application for IIT Roorkee hostel roommates, friends, and groups. The current milestone provides a React/Vite frontend shell and an Express REST API health check. MySQL and expense functionality will be added in later milestones.
 
-## Proposed Implementation
+## Stack
 
-1. **Frontend:** Use React to build a clean, responsive interface for authentication, group management, expense tracking, and settlements.
-2. **Backend:** Use Node.js and Express.js to develop REST APIs for managing users, groups, expenses, and settlements.
-3. **Database:** Use MySQL to store user details, group information, expenses, and individual expense splits.
-4. **Expense Splitting:** Support equal, exact amount, and percentage-based splitting, storing monetary values in integer paise to avoid rounding errors.
-5. **Balance Calculation:** Calculate individual net balances to determine who owes whom within a group.
-6. **Settle-Up:** Implement a debt simplification algorithm to minimize the number of transactions required to settle outstanding balances.
+- Frontend: React, JavaScript, and Vite
+- Backend: Node.js, Express, and REST APIs
+- Database (planned): MySQL
 
-## Development Plan
-- Understand the existing project structure and finalize the architecture.
-- Set up the frontend, backend, and database.
-- Implement authentication and group management.
-- Develop expense creation and splitting functionality.
-- Implement balance calculation and settlement logic.
-- Test edge cases and deploy the application.
+## Prerequisites
 
-## Expected Outcome
-A responsive and user-friendly application that makes tracking shared expenses and settling debts simple and transparent.
+- Node.js 20.19+ or 22.12+ and npm
+- MySQL is not required for the current health-check milestone. Install and run MySQL before adding database features.
+
+## Setup
+
+Install dependencies from each application directory:
+
+```sh
+cd backend
+npm install
+```
+
+Copy `backend/.env.example` to `backend/.env` and adjust the values if needed. The defaults are suitable for local development and contain no secrets.
+
+```sh
+cd ../frontend
+npm install
+```
+
+## Run
+
+In separate terminals, run the backend and frontend:
+
+```sh
+cd backend
+npm run dev
+```
+
+```sh
+cd frontend
+npm run dev
+```
+
+Vite serves the frontend at `http://localhost:5173`; Express serves the API at `http://localhost:3001`. Check `http://localhost:3001/api/health` for the backend status JSON. `npm start` runs the backend without file watching.
+
+## Existing product plan
+
+The intended application will help roommates and groups manage shared expenses, split bills, and settle balances. The initial product plan includes authentication, group management, expense tracking, and settlements. Splits should support equal, exact amount, and percentage-based allocation, with monetary amounts stored in integer paise. Balances can later be simplified into a minimal set of settlement transactions.
